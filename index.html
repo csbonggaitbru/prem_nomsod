@@ -1,420 +1,1204 @@
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ข้าวเหนียวปิ้ง | หอม หวาน มัน สดชื่นทุกแก้ว</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'prem-cream': '#FDFBF7',
-                        'prem-brown': '#8B5E34',
-                        'prem-light': '#F5E6D3',
-                        'prem-orange': '#D48C46'
-                    },
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                        heading: ['Kanit', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เปรม นมสด | ร้านนมสด ปังปิ้ง บรรยากาศสุดชิลล์ยามค่ำคืน</title>
+  <meta name="description" content="เปรม นมสด ร้านนมสดแท้ 100% ขนมปังปิ้งเตาร้อนๆ ปังเย็นภูเขาไฟ และของทานเล่นสุดฟิน ในบรรยากาศสุดชิลล์ใต้แสงไฟยามค่ำคืน เปิดบริการ 17:00 - 22:00 น.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./logo.png">
+
+  <!-- Google Fonts: Kanit & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kanit: ['Kanit', 'sans-serif'],
+            prompt: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            warm: {
+              amber: '#f59e0b',
+              glow: '#fbbf24',
+              cream: '#fffdf5',
+              dark: '#0f172a',
+              card: '#1e293b'
             }
+          },
+          boxShadow: {
+            'glow': '0 0 25px -5px rgba(245, 158, 11, 0.35)',
+            'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+          }
         }
-    </script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        .masonry {
-            column-count: 1;
-            column-gap: 1.5rem;
-        }
-        @media (min-width: 640px) {
-            .masonry { column-count: 2; }
-        }
-        @media (min-width: 1024px) {
-            .masonry { column-count: 3; }
-        }
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 1.5rem;
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .custom-gradient {
+      background: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+                  linear-gradient(135deg, #090e17 0%, #0f172a 100%);
+    }
+    .banner-badge {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    }
+    /* Hide scrollbar for category tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="bg-prem-cream text-gray-800 font-sans antialiased selection:bg-prem-orange selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="flex items-center gap-3 group">
-                        <img class="h-12 w-auto object-contain transition-transform group-hover:scale-105" src="logo.png" alt="ข้าวเหนียวปิ้ง โลโก้" onerror="this.style.display='none'">
-                        <span class="font-heading font-bold text-2xl text-prem-brown transition-colors group-hover:text-prem-orange">ข้าวเหนียวปิ้ง</span>
-                    </a>
-                </div>
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8">
-                    <a href="#vibe" class="text-gray-600 hover:text-prem-orange font-medium transition-colors">บรรยากาศร้าน</a>
-                    <a href="#menu" class="text-gray-600 hover:text-prem-orange font-medium transition-colors">เมนูแนะนำ</a>
-                    <a href="#contact" class="px-5 py-2 rounded-full bg-prem-orange/10 text-prem-orange hover:bg-prem-orange hover:text-white font-medium transition-all duration-300">ติดต่อเรา</a>
-                </div>
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-prem-orange focus:outline-none p-2">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-4 pt-2 pb-4 space-y-2">
-                <a href="#vibe" class="block px-4 py-3 text-gray-700 hover:text-prem-orange hover:bg-prem-light/30 rounded-xl font-medium transition-colors">บรรยากาศร้าน</a>
-                <a href="#menu" class="block px-4 py-3 text-gray-700 hover:text-prem-orange hover:bg-prem-light/30 rounded-xl font-medium transition-colors">เมนูแนะนำ</a>
-                <a href="#contact" class="block px-4 py-3 text-prem-orange bg-prem-orange/10 hover:bg-prem-orange hover:text-white rounded-xl font-medium transition-colors">ติดต่อเรา</a>
-            </div>
-        </div>
-    </nav>
+  <!-- ================= TOP STATUS BAR ================= -->
+  <div class="bg-slate-900 text-xs py-2 px-4 border-b border-slate-800 text-slate-300">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-medium" id="status-pill">
+          <span class="w-2 h-2 rounded-full animate-ping bg-emerald-400 inline-block"></span>
+          <span id="status-text">กำลังตรวจสอบสถานะร้าน...</span>
+        </span>
+        <span class="hidden md:inline text-slate-400">|</span>
+        <span class="hidden md:inline"><i class="fa-regular fa-clock mr-1 text-amber-400"></i> เวลาเปิดให้บริการ: <strong>17:00 - 22:00 น.</strong> (ทุกวัน)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition-colors font-medium" title="ไปยังเพจ Facebook เปรม นมสด">
+          <i class="fa-brands fa-facebook text-[#1877F2] text-sm"></i>
+          <span>Facebook เพจ: เปรม นมสด</span>
+        </a>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <a href="#contact" class="hover:text-brand-300 transition-colors font-medium">ติดต่อสอบถาม <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+      </div>
+    </div>
+  </div>
 
-    <!-- Hero Section -->
-    <section id="hero" class="relative h-[100svh] flex items-center justify-center">
-        <!-- Background Image -->
-        <div class="absolute inset-0 w-full h-full">
-            <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="บรรยากาศร้านข้าวเหนียวปิ้ง" class="w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/70"></div>
-        </div>
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80 transition-all duration-300" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
         
-        <!-- Hero Content -->
-        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 flex flex-col items-center">
-            <div class="bg-white/10 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-white/20 shadow-2xl">
-                <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight drop-shadow-lg">
-                    ข้าวเหนียวปิ้ง
-                </h1>
-                <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-medium text-prem-light mb-6 drop-shadow-md">
-                    หอม หวาน มัน สดชื่นทุกแก้ว
-                </h2>
-                <p class="text-lg md:text-xl text-gray-100 mb-10 max-w-2xl mx-auto font-light drop-shadow-md">
-                    จุดแวะพักเติมความสุข กับนมสดแท้ 100% และขนมปังปิ้งเตาถ่านหอมกรุ่น บรรยากาศสุดชิลที่รอให้คุณมาสัมผัส
+        <!-- Logo Brand -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-brand-400 shadow-md group-hover:scale-105 transition-transform duration-300 bg-white">
+            <img src="./logo.png" alt="โลโก้ เปรม นมสด" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-2xl tracking-tight text-white group-hover:text-brand-300 transition-colors">เปรม นมสด</span>
+              <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-normal">NIGHT CAFE</span>
+            </div>
+            <p class="text-xs text-slate-400 font-light">นมสดแท้ & ปังปิ้งเตาร้อน ชิลล์ยามค่ำคืน</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#home" class="text-sm font-medium text-slate-200 hover:text-brand-300 transition-colors">หน้าแรก</a>
+          <a href="#highlights" class="text-sm font-medium text-slate-300 hover:text-brand-300 transition-colors">จุดเด่น</a>
+          <a href="#menu" class="text-sm font-medium text-slate-300 hover:text-brand-300 transition-colors">เมนูแนะนำ</a>
+          <a href="#atmosphere" class="text-sm font-medium text-slate-300 hover:text-brand-300 transition-colors">บรรยากาศร้าน</a>
+          <a href="#reviews" class="text-sm font-medium text-slate-300 hover:text-brand-300 transition-colors">รีวิวลูกค้า</a>
+          <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-brand-300 transition-colors">เวลาเปิด-ปิด & พิกัด</a>
+        </nav>
+
+        <!-- CTA Actions (Facebook & Menu) -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#1877F2] hover:bg-[#166fe5] shadow-lg shadow-[#1877F2]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2" title="ไปที่ Facebook เพจ เปรม นมสด">
+            <i class="fa-brands fa-facebook-f text-xs"></i>
+            <span>เพจ Facebook</span>
+          </a>
+          <a href="#menu" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2">
+            <i class="fa-solid fa-utensils text-xs"></i>
+            <span>ดูเมนู</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none" aria-label="เปิดเมนู">
+          <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+      <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-300">หน้าแรก</a>
+      <a href="#highlights" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-brand-300">จุดเด่น</a>
+      <a href="#menu" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-brand-300">เมนูแนะนำ</a>
+      <a href="#atmosphere" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-brand-300">บรรยากาศร้าน</a>
+      <a href="#reviews" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-brand-300">รีวิวลูกค้า</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-800 hover:text-brand-300">เวลาเปิด-ปิด & พิกัด</a>
+      <div class="pt-2 space-y-2">
+        <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link mobile-nav-link block w-full text-center py-3 rounded-xl font-semibold text-white bg-[#1877F2] hover:bg-[#166fe5] shadow">
+          <i class="fa-brands fa-facebook-f mr-2"></i> ไปยังเพจ Facebook: เปรม นมสด
+        </a>
+        <a href="#menu" class="mobile-nav-link block w-full text-center py-3 rounded-xl font-semibold text-white bg-brand-600 hover:bg-brand-500">
+          <i class="fa-solid fa-utensils mr-2"></i> ดูเมนูอาหารและเครื่องดื่ม
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative custom-gradient text-white pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+      <!-- Glow ambient background shapes -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Column: Copywriting -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-amber-300 text-xs sm:text-sm font-medium shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>✨ คาเฟ่นมสดยามค่ำคืน บรรยากาศสุดอบอุ่น</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              เติมความหวานละมุน <br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-sky-200 to-amber-300">
+                ใต้แสงไฟยามค่ำคืน
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              ยินดีต้อนรับสู่ <span class="font-semibold text-white">"เปรม นมสด"</span> แหล่งพักผ่อนหย่อนใจของคนรักนมสดแท้ 100% ปังปิ้งเตาร้อนกรอบนอกนุ่มใน ปังเย็นภูเขาไฟ และของทานเล่นสุดเพลิน เสิร์ฟความสุขคู่ความอบอุ่นในทุกค่ำคืน
+            </p>
+
+            <!-- Key Quick Stats / Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0 text-left">
+              <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
+                <div class="text-xs text-slate-400">นมสดแท้</div>
+                <div class="text-xl font-bold text-brand-300">เริ่ม 20.-</div>
+                <div class="text-[11px] text-slate-400">ร้อน / เย็น / ปั่น</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
+                <div class="text-xs text-slate-400">ขนมปังปิ้ง</div>
+                <div class="text-xl font-bold text-amber-300">เริ่ม 12.-</div>
+                <div class="text-[11px] text-slate-400">เตาร้อน ไส้ทะลัก</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60">
+                <div class="text-xs text-slate-400">เวลาเปิดร้าน</div>
+                <div class="text-xl font-bold text-emerald-300">17:00 - 22:00</div>
+                <div class="text-[11px] text-slate-400">เปิดบริการทุกวัน</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+              <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-base text-slate-900 bg-amber-400 hover:bg-amber-300 shadow-lg shadow-amber-400/25 transition-all transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-2">
+                <i class="fa-solid fa-mug-hot"></i>
+                <span>สำรวจเมนูความอร่อย</span>
+              </a>
+              <a href="#atmosphere" class="w-full sm:w-auto px-7 py-3.5 rounded-full font-semibold text-base text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all text-center flex items-center justify-center gap-2">
+                <i class="fa-solid fa-camera"></i>
+                <span>ชมบรรยากาศร้าน</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Visual Showcase -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none">
+              
+              <!-- Main Feature Card (Pink Milk Mason Jar) -->
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-800/80 bg-slate-900 group">
+                <img src="./เมนูร้าน/493473120_2528534147485932_1438962868243656304_n.jpg" 
+                     alt="นมชมพู เปรม นมสด" 
+                     class="w-full h-96 sm:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700 cursor-pointer"
+                     onclick="openLightbox('./เมนูร้าน/493473120_2528534147485932_1438962868243656304_n.jpg', 'นมชมพูหวานละมุน แก้วซิกเนเจอร์ เปรม นมสด')">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+                
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-900/80 backdrop-blur-md border border-slate-700/60 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-brand-300 font-semibold">Signature Drink</span>
+                    <h3 class="text-lg font-bold text-white">นมชมพูหวานละมุน</h3>
+                    <p class="text-xs text-slate-300">เสิร์ฟในแก้ว Mason Jar วินเทจ</p>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm shadow">
+                    25 - 30.-
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Card 1: Warm Toast -->
+              <div class="absolute -top-6 -left-6 sm:-left-8 p-2.5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 shadow-2xl flex items-center gap-3 transform -rotate-3 hover:rotate-0 transition-transform">
+                <img src="./เมนูร้าน/44318093_775478239458207_3282462492936110080_n.jpg" alt="ปังปิ้งช็อกโกแลต" class="w-14 h-14 rounded-xl object-cover">
+                <div class="pr-3">
+                  <span class="text-[11px] text-amber-300 font-medium">🍞 เมนูขายดี</span>
+                  <div class="text-xs font-bold text-white">ปังปิ้งช็อกเยิ้ม</div>
+                  <div class="text-[11px] text-slate-400">กรอบนอก นุ่มใน</div>
+                </div>
+              </div>
+
+              <!-- Floating Card 2: Night Lights Vibe -->
+              <div class="absolute -bottom-6 -right-4 sm:-right-6 p-3 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-slate-700/80 shadow-2xl flex items-center gap-3 transform rotate-2 hover:rotate-0 transition-transform">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <i class="fa-solid fa-moon text-lg"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-white">Chill Night Vibe</div>
+                  <div class="text-[11px] text-slate-300">นั่งชิลล์ใต้แสงไฟยามค่ำ</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HIGHLIGHTS SECTION ================= -->
+    <section id="highlights" class="py-20 bg-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="text-xs font-bold tracking-widest text-brand-600 uppercase bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+            WHY PREM NOM SOD
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            ทำไมใครๆ ก็แวะมาที่ <span class="text-brand-600">เปรม นมสด</span>
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            เราพิถีพิถันในทุกแก้ว ทุกแผ่น เพื่อมอบช่วงเวลาพักผ่อนที่ดีที่สุดหลังเลิกเรียนหรือเลิกงาน
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <!-- Highlight 1 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:shadow-xl transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-cow"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">นมสดแท้ 100%</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              คัดสรรนมโคคุณภาพ ต้มสดใหม่ทุกวัน รสชาติหอมมัน กลมกล่อม ไม่หวานเลี่ยน เสิร์ฟทั้งแบบร้อน เย็น และปั่น
+            </p>
+          </div>
+
+          <!-- Highlight 2 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 hover:shadow-xl transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-bread-slice"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">ปังปิ้งเตาร้อน</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              ปังปิ้งร้อนๆ จากเตา ทาเนยหอมกรุ่น กรอบนอกนุ่มใน พร้อมหน้าท็อปปิ้งแน่นๆ ทั้งช็อกโกแลต ไมโล แยมส้ม
+            </p>
+          </div>
+
+          <!-- Highlight 3 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-300 hover:shadow-xl transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">บรรยากาศสุดชิลล์</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              พื้นที่เปิดโล่งใต้เงาไม้ แสงไฟวอร์มไลท์ละมุนตา เหมาะกับการมานั่งคุยกับเพื่อน อ่านหนังสือ หรือผ่อนคลาย
+            </p>
+          </div>
+
+          <!-- Highlight 4 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:shadow-xl transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">ราคาสบายกระเป๋า</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              เริ่มต้นเพียง 12 บาท อิ่มอร่อยคุ้มค่า เป็นกันเอง เหมาะสำหรับนักเรียน นักศึกษา และทุกครอบครัว
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section id="menu" class="py-20 bg-slate-100/70 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+          <span class="text-xs font-bold tracking-widest text-amber-600 uppercase bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+            OUR SPECIAL MENU
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            เมนูอร่อย <span class="text-brand-600">เปรม นมสด</span>
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            คัดสรรเมนูยอดนิยม ทั้งนมสดรสเข้มข้น ขนมปังปิ้งสูตรเด็ด และของทานเล่นทอดใหม่ร้อนๆ
+          </p>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pt-6 pb-2" id="menu-filters">
+            <button class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-600 text-white shadow-md shadow-brand-500/20" data-category="all">
+              ✨ ทั้งหมด
+            </button>
+            <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-200 border border-slate-200" data-category="drinks">
+              🥛 นมสด & เครื่องดื่ม
+            </button>
+            <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-200 border border-slate-200" data-category="toast">
+              🍞 ขนมปังปิ้ง & ปังเย็น
+            </button>
+            <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 hover:bg-slate-200 border border-slate-200" data-category="snacks">
+              🍟 ของทานเล่น
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="menu-grid">
+          
+          <!-- Menu 1: Pink Milk -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="drinks">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/493473120_2528534147485932_1438962868243656304_n.jpg', 'นมชมพูหวานละมุน แก้ว Mason Jar')">
+              <img src="./เมนูร้าน/493473120_2528534147485932_1438962868243656304_n.jpg" alt="นมชมพูหวานละมุน" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                แนะนำ ⭐
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">นมชมพูหวานละมุน</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">25 / 30.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  นมสดแท้ผสมน้ำหวานสละสีชมพูพาสเทล หวานมันกลมกล่อม เสิร์ฟในแก้ว Mason Jar วินเทจ
                 </p>
-                <a href="#menu" class="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-full text-white bg-prem-orange hover:bg-orange-600 hover:-translate-y-1 hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-orange-500/30 ring-4 ring-white/20">
-                    ดูเมนูแนะนำ
-                    <svg class="ml-2 -mr-1 w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-regular fa-snowflake mr-1 text-sky-400"></i> เย็น / ปั่น</span>
+                <span class="text-brand-600 font-medium">เปรม นมสด ซิกเนเจอร์</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 2: Retro Fresh Milk Cup -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="drinks">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg', 'นมสดแท้แก้วสังกะสีโบราณ')">
+              <img src="./บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="นมสดแท้แก้วสังกะสี" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                สูตรดั้งเดิม 🥛
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">นมสดแท้สูตรโบราณ</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">20 / 25 / 30.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  นมโคสดแท้ 100% ต้มร้อนกลมกล่อม เสิร์ฟในแก้วสังกะสีเคลือบเรโทรคลาสสิก พร้อมทานคู่ขนม
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-fire text-amber-500 mr-1"></i> ร้อน / เย็น / ปั่น</span>
+                <span class="text-amber-600 font-medium">+ KitKat ได้</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 3: Chocolate Toast -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="toast">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/44318093_775478239458207_3282462492936110080_n.jpg', 'ขนมปังปิ้งราดช็อกโกแลตเข้มข้น')">
+              <img src="./เมนูร้าน/44318093_775478239458207_3282462492936110080_n.jpg" alt="ปังปิ้งช็อกโกแลต" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                ขายดี 🔥
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">ปังปิ้งราดช็อกโกแลต</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">15 - 20.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  ขนมปังปิ้งกรอบนอกนุ่มใน หอมกลิ่นเนยแท้ ราดด้วยซอสช็อกโกแลตเข้มข้นเยิ้มเต็มแผ่น
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-bread-slice mr-1 text-amber-500"></i> ปิ้งเตาร้อนสดใหม่</span>
+                <span class="text-emerald-600 font-medium">หวานกำลังดี</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 4: Milo Butter Toast -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="toast">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/493540617_2527023530970327_8570458719034524791_n.jpg', 'ขนมปังปิ้งเนยน้ำตาลผงไมโล')">
+              <img src="./เมนูร้าน/493540617_2527023530970327_8570458719034524791_n.jpg" alt="ปังปิ้งไมโลเนยน้ำตาล" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                ขวัญใจเด็กหอ 🤎
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">ปังปิ้งเนยน้ำตาลผงไมโล</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">15 - 20.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  ขนมปังหนานุ่ม ปิ้งเนยหอมฟุ้ง โรยผงไมโล/โอวัลตินพูนๆ พร้อมนมข้นหวานฉ่ำสะใจ
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-cookie-bite mr-1 text-amber-500"></i> ผงไมโลแน่นๆ</span>
+                <span class="text-amber-600 font-medium">เคี้ยวกรุบเพลิน</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 5: Orange Jam Toast -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="toast">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/492412841_2527023350970345_4918805182070823305_n.jpg', 'ขนมปังปิ้งแยมส้มฉ่ำ')">
+              <img src="./เมนูร้าน/492412841_2527023350970345_4918805182070823305_n.jpg" alt="ปังปิ้งแยมส้ม" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                เริ่มต้น 12.- 🍊
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">ปังปิ้งแยมส้มฉ่ำ</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">12 - 15.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  ขนมปังปิ้งสีทอง ทาแยมส้มรสเปรี้ยวอมหวาน ตัดเลี่ยนได้ดี ทานคู่กับนมสดร้อนหรือเย็นเข้ากันสุดๆ
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-lemon mr-1 text-orange-400"></i> แยมส้มเปรี้ยวหวาน</span>
+                <span class="text-slate-500 font-medium">อร่อยเบาๆ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 6: Giant Pang Yen -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="toast">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/492846847_2529634777375869_7035050521733813971_n.jpg', 'ปังเย็นภูเขาไฟทรงเครื่อง ชามยักษ์')">
+              <img src="./เมนูร้าน/492846847_2529634777375869_7035050521733813971_n.jpg" alt="ปังเย็นภูเขาไฟ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                ชามยักษ์แชร์เพื่อน 🍧
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">ปังเย็นภูเขาไฟทรงเครื่อง</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">35 - 45.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  น้ำแข็งไสรสนม/โกโก้ภูเขาไฟ ท็อปปิ้งแน่นๆ ทั้งคอร์นเฟลกกรุบกรอบ เวเฟอร์โรลสองสี และขนมปังนุ่มชุ่มนม
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-bowl-food mr-1 text-red-400"></i> ถ้วยใหญ่เครื่องแน่น</span>
+                <span class="text-brand-600 font-medium">สดชื่น ดับร้อน</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 7: French Fries Dip -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="snacks">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/492942909_2528367987502548_811911000064678643_n.jpg', 'เฟรนช์ฟรายส์ดิป 3 ช่อง')">
+              <img src="./เมนูร้าน/492942909_2528367987502548_811911000064678643_n.jpg" alt="เฟรนช์ฟรายส์" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-yellow-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow">
+                ของทานเล่น 🍟
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">เฟรนช์ฟรายส์ดิป 3 ช่อง</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">35 - 40.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  เฟรนช์ฟรายส์ทอดใหม่ร้อนๆ สีเหลืองทอง กรอบนอกนุ่มใน เสิร์ฟพร้อม 3 ดิปซอส (ซอสมะเขือเทศ, ซอสพริก, มายองเนส)
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-check mr-1 text-emerald-500"></i> ทอดร้อนจานต่อจาน</span>
+                <span class="text-amber-600 font-medium">กินเพลินติดใจ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu 8: Nuggets & Fried Wonton -->
+          <div class="menu-item bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group" data-category="snacks">
+            <div class="relative h-56 overflow-hidden bg-slate-100 cursor-pointer" onclick="openLightbox('./เมนูร้าน/44342331_775477832791581_5534039281854578688_n.jpg', 'นักเก็ตไก่และเกี๊ยวทอดกรอบ')">
+              <img src="./เมนูร้าน/44342331_775477832791581_5534039281854578688_n.jpg" alt="นักเก็ตและเกี๊ยวทอด" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                กรอบสนั่น 🍗
+              </span>
+              <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur text-xs px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-expand mr-1"></i> คลิกดูรูป
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">นักเก็ตไก่ & เกี๊ยวกรอบ</h3>
+                  <span class="text-brand-600 font-extrabold text-base whitespace-nowrap">35 - 40.-</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                  นักเก็ตไก่เนื้อแน่นทอดกรอบสีทอง คู่กับเกี๊ยวทอดกรุบกรอบ ไม่อมน้ำมัน จิ้มน้ำจิ้มหวานหรือซอสพริกเข้ากัน
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span><i class="fa-solid fa-utensils mr-1 text-slate-500"></i> เสิร์ฟพร้อมน้ำจิ้ม</span>
+                <span class="text-emerald-600 font-medium">ฟินทุกคำ</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Banner Note about Menu -->
+        <div class="mt-12 p-6 rounded-3xl bg-amber-50 border border-amber-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900">ยังมีเมนูอิตาเลียนโซดา และท็อปปิ้งอื่นๆ อีกมากมายที่หน้าร้าน!</h4>
+              <p class="text-sm text-slate-600">แวะมาสัมผัสความอร่อยและเลือกหน้าขนมปังตามใจคุณได้ทุกเย็น</p>
+            </div>
+          </div>
+          <a href="#contact" class="px-6 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors whitespace-nowrap">
+            สอบถามรายการเมนู <i class="fa-solid fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= ATMOSPHERE & GALLERY ================= -->
+    <section id="atmosphere" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+      <!-- Glow ambient decorative lights -->
+      <div class="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="text-xs font-bold tracking-widest text-amber-300 uppercase bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+            ATMOSPHERE & VIBES
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+            บรรยากาศยามค่ำคืนที่ <span class="text-amber-400">เปรม นมสด</span>
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg">
+            สายลมเย็นสบาย แสงไฟราวสีอบอุ่น และรอยยิ้มของเพื่อนฝูง เปลี่ยนค่ำคืนธรรมดาให้กลายเป็นคืนสุดพิเศษ
+          </p>
+        </div>
+
+        <!-- Gallery Grid with Lightbox Triggers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Image 1: Front store at night -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg', 'หน้าร้าน เปรม นมสด พร้อมป้ายราคาและไฟประดับสวยงาม')">
+            <img src="./บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="หน้าร้าน เปรม นมสด" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-amber-400 font-semibold">ป้ายหน้าร้าน & เคาน์เตอร์</span>
+              <h3 class="text-lg font-bold text-white">ต้อนรับด้วยรอยยิ้มและราคาเป็นกันเอง</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+          <!-- Image 2: Group of happy customers -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg', 'แก๊งเพื่อนและนักศึกษารวมตัวนั่งทานนมสดและขนมปังปิ้ง')">
+            <img src="./บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="ลูกค้าในร้าน" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-brand-300 font-semibold">ศูนย์รวมความสุข</span>
+              <h3 class="text-lg font-bold text-white">โต๊ะยาวสำหรับแก๊งเพื่อนและครอบครัว</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+          <!-- Image 3: Wide Night Storefront -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg', 'บรรยากาศร้านเปิดโล่งใต้แสงไฟยามค่ำคืน')">
+            <img src="./บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="บรรยากาศร้านเปิดโล่ง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-amber-400 font-semibold">Open-Air Seating</span>
+              <h3 class="text-lg font-bold text-white">พื้นที่โล่งโปร่ง สบาย ไม่แออัด</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+          <!-- Image 4: Chalkboard art & French Fries -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./เมนูร้าน/492942909_2528367987502548_811911000064678643_n.jpg', 'มุมถ่ายรูปสุดเก๋ ผนังชอล์กอนิเมะ Your Name')">
+            <img src="./เมนูร้าน/492942909_2528367987502548_811911000064678643_n.jpg" alt="ผนังชอล์ก Your Name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-pink-400 font-semibold">Photo Spot</span>
+              <h3 class="text-lg font-bold text-white">มุมภาพวาดชอล์ก Your Name สุดเก๋</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+          <!-- Image 5: Warm fairy lights & floral branches -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg', 'แสงไฟราวใต้กิ่งไม้ยามค่ำคืน')">
+            <img src="./บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="ไฟราวใต้กิ่งไม้" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-amber-300 font-semibold">Cozy Lighting</span>
+              <h3 class="text-lg font-bold text-white">แสงไฟอบอุ่น โรแมนติก</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+          <!-- Image 6: Pang Yen with Lantern -->
+          <div class="relative rounded-3xl overflow-hidden group h-72 cursor-pointer border border-slate-800" onclick="openLightbox('./เมนูร้าน/492846847_2529634777375869_7035050521733813971_n.jpg', 'ปังเย็นและขนมปังปิ้งใต้แสงตะเกียงวินเทจ')">
+            <img src="./เมนูร้าน/492846847_2529634777375869_7035050521733813971_n.jpg" alt="ปังเย็นใต้แสงตะเกียง" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-xs text-emerald-400 font-semibold">Night Treat</span>
+              <h3 class="text-lg font-bold text-white">ของหวานใต้แสงตะเกียงวินเทจ</h3>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 backdrop-blur flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS SECTION ================= -->
+    <section id="reviews" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="text-xs font-bold tracking-widest text-emerald-600 uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            TESTIMONIALS
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            เสียงจากลูกค้าที่มาเยือน <span class="text-brand-600">เปรม นมสด</span>
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            ความประทับใจจริงจากผู้คนที่แวะมาเติมความสุขในยามค่ำคืน
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Review 1 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                "ร้านประจำของแก๊งเพื่อนหลังเลิกเรียนเลยค่ะ บรรยากาศชิลล์มาก นมชมพูหวานละมุนกำลังดี ปังปิ้งช็อกเยิ้มๆ อร่อยแบบตะโกน และราคาเป็นมิตรกับกระเป๋าสุดๆ"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-6 mt-6 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-sm">
+                นน
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">น้องแนน</h4>
+                <p class="text-xs text-slate-500">นักศึกษาประจำ</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                "ชอบแก้วสังกะสีเคลือบโบราณมาก ได้ฟีลวินเทจย้อนยุค นมสดแท้รสเข้มข้น หอมมัน ปังเย็นก็ให้เครื่องเยอะมาก นั่งคุยงานหรือติวหนังสือกับเพื่อนได้เพลินจนร้านปิดเลยครับ"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-6 mt-6 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-sm">
+                ท็
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">คุณท็อป</h4>
+                <p class="text-xs text-slate-500">ลูกค้าประจำ</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                "เฟรนช์ฟรายส์ดิป 3 ช่องคือเดอะเบสต์ ทอดร้อนๆ ไม่อมน้ำมัน เจ้าของร้านเป็นกันเอง บริการยิ้มแย้มตลอด ถ้าวันไหนเหนื่อยๆ ได้มานั่งกินนมสดที่นี่คือฮีลใจสุดๆ แนะนำเลยค่ะ!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-6 mt-6 border-t border-slate-200">
+              <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-sm">
+                มล
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">คุณมิ้นท์</h4>
+                <p class="text-xs text-slate-500">พนักงานออฟฟิศ</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= INFO & CONTACT SECTION ================= -->
+    <section id="contact" class="py-20 bg-slate-100 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          
+          <!-- Left: Store Info Card -->
+          <div class="lg:col-span-6 bg-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between relative overflow-hidden">
+            <!-- Background ornament -->
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="space-y-8 relative z-10">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-white p-1 overflow-hidden shrink-0 shadow">
+                  <img src="./logo.png" alt="โลโก้ร้าน" class="w-full h-full object-contain">
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold text-white">เปรม นมสด</h3>
+                  <p class="text-brand-300 text-sm font-medium">ความสุขอุ่นละมุนใต้แสงไฟยามค่ำคืน</p>
+                </div>
+              </div>
+
+              <!-- Information Details -->
+              <div class="space-y-5">
+                
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-base">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาเปิดให้บริการ</h4>
+                    <p class="text-base font-bold text-white">17:00 – 22:00 น. (เปิดทุกวัน)</p>
+                    <p class="text-xs text-emerald-400 mt-0.5"><i class="fa-solid fa-circle text-[8px] mr-1"></i> มานั่งทานที่ร้าน หรือสั่งกลับบ้านได้เลย</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 text-base">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs text-slate-400 uppercase tracking-wider font-semibold">สถานที่ตั้ง</h4>
+                    <p class="text-base font-bold text-white">ร้านเปรม นมสด</p>
+                    <p class="text-xs text-slate-300 mt-0.5">โซน Open-Air นั่งชิลล์ มีที่จอดรถมอเตอร์ไซค์สะดวกหน้าร้าน</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-base">
+                    <i class="fa-solid fa-qrcode"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs text-slate-400 uppercase tracking-wider font-semibold">การชำระเงิน</h4>
+                    <p class="text-base font-bold text-white">เงินสด & สแกนจ่ายผ่าน QR พร้อมเพย์</p>
+                    <p class="text-xs text-slate-300 mt-0.5">สะดวก รวดเร็ว ไม่มีขั้นต่ำ</p>
+                  </div>
+                </div>
+
+                <!-- Featured Facebook Page Banner Card -->
+                <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link flex items-center justify-between p-4 rounded-2xl bg-[#1877F2]/20 border border-[#1877F2]/40 hover:bg-[#1877F2]/30 transition-all group shadow-md" title="ไปยังหน้าเพจ Facebook: เปรม นมสด">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-[#1877F2] text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition-transform shrink-0">
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-sky-300 font-semibold uppercase tracking-wider">Facebook Page ทางการ</div>
+                      <div class="text-base font-bold text-white group-hover:text-sky-200">เปรม นมสด</div>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-semibold flex items-center gap-1.5 shadow transition-colors">
+                    <span>ไปที่เพจ</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </span>
                 </a>
+
+              </div>
             </div>
+
+            <!-- Social Links -->
+            <div class="pt-8 mt-8 border-t border-slate-800 flex items-center justify-between flex-wrap gap-4 relative z-10">
+              <span class="text-xs text-slate-400">ติดตามข่าวสารและโปรโมชั่น:</span>
+              <div class="flex items-center gap-3">
+                <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link w-10 h-10 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white flex items-center justify-center transition-all shadow-md hover:scale-110" title="เพจ Facebook: เปรม นมสด">
+                  <i class="fa-brands fa-facebook-f text-base"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-all shadow-md hover:scale-110" title="Line Official">
+                  <i class="fa-brands fa-line text-lg"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-pink-600 text-white flex items-center justify-center transition-all shadow-md hover:scale-110" title="Instagram">
+                  <i class="fa-brands fa-instagram text-base"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Interactive Contact / Message Form -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold tracking-widest text-brand-600 uppercase bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                GET IN TOUCH
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-2">
+                ส่งข้อความหรือสอบถามโต๊ะ
+              </h3>
+              <p class="text-slate-600 text-sm mb-6">
+                ต้องการจองโต๊ะกลุ่มใหญ่ หรือสอบถามเมนูพิเศษ พิมพ์ข้อความไว้ได้เลยครับ
+              </p>
+
+              <form id="contact-form" class="space-y-4">
+                <div>
+                  <label for="name" class="block text-xs font-semibold text-slate-700 uppercase mb-1">ชื่อของคุณ</label>
+                  <input type="text" id="name" required placeholder="เช่น คุณสมชาย (พี่เอก)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="phone" class="block text-xs font-semibold text-slate-700 uppercase mb-1">เบอร์ติดต่อ</label>
+                    <input type="tel" id="phone" required placeholder="08x-xxx-xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm">
+                  </div>
+                  <div>
+                    <label for="service" class="block text-xs font-semibold text-slate-700 uppercase mb-1">เรื่องที่ต้องการติดต่อ</label>
+                    <select id="service" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm bg-white">
+                      <option value="table">จองโต๊ะล่วงหน้า (กลุ่มเพื่อน)</option>
+                      <option value="menu">สอบถามเมนูอาหาร / ขนม</option>
+                      <option value="feedback">แนะนำ / ติชมร้าน</option>
+                      <option value="other">เรื่องอื่นๆ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs font-semibold text-slate-700 uppercase mb-1">ข้อความเพิ่มเติม</label>
+                  <textarea id="message" rows="3" placeholder="ระบุจำนวนคน หรือรายละเอียดที่ต้องการสอบถาม..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                  <span>ส่งข้อความ</span>
+                </button>
+              </form>
+            </div>
+
+            <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+              <span>ขอบคุณสำหรับข้อความครับ! เราจะติดต่อกลับโดยเร็วที่สุด</span>
+            </div>
+          </div>
+
         </div>
+
+      </div>
     </section>
+  </main>
 
-    <!-- Vibe & Atmosphere -->
-    <section id="vibe" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="font-heading text-4xl md:text-5xl font-bold text-prem-brown mb-4">แวะมานั่งชิลที่ ข้าวเหนียวปิ้ง</h2>
-                <div class="w-24 h-1.5 bg-prem-orange mx-auto rounded-full"></div>
-                <p class="mt-6 text-lg text-gray-500 max-w-2xl mx-auto">มุมพักผ่อนสบายๆ ถ่ายรูปสวย บรรยากาศเป็นกันเอง เหมาะกับการมาสังสรรค์หรืออ่านหนังสือชิลๆ</p>
-            </div>
-            
-            <div class="masonry">
-                <!-- Image 1 -->
-                <div class="masonry-item group relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <img src="บรรยากาศในร้าน/461514505_2344750892530926_8616067714999523478_n.jpg" alt="มุมนั่งเล่นร้านข้าวเหนียวปิ้ง" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <!-- Image 2 -->
-                <div class="masonry-item group relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <img src="บรรยากาศในร้าน/492518988_2527277434278270_2006123765050258299_n.jpg" alt="บรรยากาศภายในร้าน" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <!-- Image 3 -->
-                <div class="masonry-item group relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <img src="บรรยากาศในร้าน/492549908_2527277360944944_1235157329857653281_n.jpg" alt="บรรยากาศร้านกาแฟและนมสด" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <!-- Image 4 -->
-                <div class="masonry-item group relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <img src="บรรยากาศในร้าน/493940943_2527267730945907_8741123150059989016_n.jpg" alt="หน้าร้านข้าวเหนียวปิ้ง" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <!-- Image 5 -->
-                <div class="masonry-item group relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <img src="บรรยากาศในร้าน/494147542_2529628654043148_5498278050551664507_n.jpg" alt="มุมถ่ายรูปยอดฮิต" class="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-            </div>
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white p-0.5 overflow-hidden shrink-0 border border-slate-700">
+            <img src="./logo.png" alt="โลโก้ เปรม นมสด" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <span class="text-white font-bold text-lg">เปรม นมสด</span>
+            <p class="text-xs text-slate-500">ร้านนมสดแท้ & ปังปิ้งเตาร้อน ชิลล์ยามค่ำคืน</p>
+          </div>
         </div>
-    </section>
 
-    <!-- Signature Menu -->
-    <section id="menu" class="py-24 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmRmYmY3Ij48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDBMOCA4Wk04IDBMMCA4WiIgc3Ryb2tlPSIjZjVlNmQzIiBzdHJva2Utd2lkdGg9IjEiPjwvcGF0aD4KPC9zdmc+')] relative">
-        <div class="absolute inset-0 bg-prem-light/40 backdrop-blur-[2px]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16">
-                <span class="text-prem-orange font-bold tracking-wider uppercase text-sm mb-2 block">Our Signatures</span>
-                <h2 class="font-heading text-4xl md:text-5xl font-bold text-prem-brown mb-4">เมนูแนะนำจากทางร้าน</h2>
-                <div class="w-24 h-1.5 bg-prem-orange mx-auto rounded-full"></div>
-                <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">คัดสรรวัตถุดิบคุณภาพ นมสดแท้ 100% ต้มใหม่ทุกวัน เพื่อรสชาติที่ดีที่สุดสำหรับคุณ</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                <!-- Menu 1 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/44318093_775478239458207_3282462492936110080_n.jpg" alt="ปังปิ้งเนยนม" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute top-4 right-4 bg-prem-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
-                            ยอดฮิต
-                        </div>
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">ปังปิ้งช็อกโกแลต</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">ขนมปังปิ้งกรอบนอกนุ่มใน ราดซอสช็อกโกแลตเข้มข้นถึงใจ</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">35.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 2 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/44342331_775477832791581_5534039281854578688_n.jpg" alt="ปังเย็นนมสด" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">นักเก็ตไก่ทอด</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">นักเก็ตไก่ทอดร้อนๆ กรอบนอกนุ่มใน ทานเล่นเพลินๆ</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">55.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 3 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/492412841_2527023350970345_4918805182070823305_n.jpg" alt="ปังปิ้งสังขยาใบเตย" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">ปังปิ้งแยมส้ม</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">ขนมปังปิ้งทาแยมส้มเปรี้ยวอมหวานลงตัว หอมกลิ่นส้มสดชื่น</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">45.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 4 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/492846847_2529634777375869_7035050521733813971_n.jpg" alt="นมสดเย็น" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                        <div class="absolute top-4 right-4 bg-prem-brown text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10">
-                            แนะนำ
-                        </div>
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">ปังเย็นทรงเครื่อง</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">เกล็ดน้ำแข็งเย็นชื่นใจ ท็อปปิ้งแน่นๆ อร่อยเต็มคำ</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">40.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 5 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/492942909_2528367987502548_811911000064678643_n.jpg" alt="ปังปิ้งเนยกระเทียม" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">เฟรนช์ฟรายส์ทอด</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">เฟรนช์ฟรายส์ทอดกรอบ สีเหลืองทอง ทานคู่กับซอสโปรดของคุณ</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">45.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 6 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50">
-                    <div class="relative h-64 overflow-hidden p-2">
-                        <img src="เมนูร้าน/493473120_2528534147485932_1438962868243656304_n.jpg" alt="นมชมพูเย็น" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                    </div>
-                    <div class="p-6 pt-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">นมชมพูเย็น</h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">ความหอมหวานที่คุ้นเคย ชื่นใจคลายร้อน สีสันน่าทาน</p>
-                        </div>
-                        <div class="mt-5 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">45.-</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Menu 7 -->
-                <div class="bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:-translate-y-2 overflow-hidden group transition-all duration-500 flex flex-col border border-orange-50/50 sm:col-span-2 lg:col-span-3 xl:col-span-2 lg:flex-row">
-                    <div class="relative h-64 lg:h-auto lg:w-1/2 overflow-hidden p-2">
-                        <img src="เมนูร้าน/493540617_2527023530970327_8570458719034524791_n.jpg" alt="ปังปิ้งแยมสตรอเบอร์รี่" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-110 transition-transform duration-700">
-                    </div>
-                    <div class="p-6 pt-4 lg:w-1/2 flex flex-col justify-center">
-                        <div>
-                            <h3 class="font-heading text-xl lg:text-2xl font-semibold text-gray-800 mb-2 group-hover:text-prem-orange transition-colors">ปังปิ้งไมโล</h3>
-                            <p class="text-sm lg:text-base text-gray-500 mb-4">ขนมปังปิ้งร้อนๆ โรยผงไมโลและราดนมข้นหวาน อร่อยลงตัว</p>
-                        </div>
-                        <div class="mt-2 flex justify-between items-center border-t border-gray-100 pt-4">
-                            <span class="text-gray-400 text-sm">ราคาเริ่มต้น</span>
-                            <span class="text-prem-orange font-bold text-2xl font-heading">40.-</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="flex items-center gap-6 text-sm flex-wrap justify-center">
+          <a href="#home" class="hover:text-white transition-colors">หน้าแรก</a>
+          <a href="#menu" class="hover:text-white transition-colors">เมนู</a>
+          <a href="#atmosphere" class="hover:text-white transition-colors">บรรยากาศ</a>
+          <a href="#contact" class="hover:text-white transition-colors">ติดต่อเรา</a>
+          <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" class="facebook-page-link text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1.5 font-medium" title="ไปยังเพจ Facebook เปรม นมสด">
+            <i class="fa-brands fa-facebook text-[#1877F2]"></i> เพจ เปรม นมสด
+          </a>
         </div>
-    </section>
 
-    <!-- Location & Contact -->
-    <section id="contact" class="py-24 bg-white relative overflow-hidden">
-        <!-- Decorative blobs -->
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-prem-light/50 blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-orange-50 blur-3xl"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="font-heading text-4xl md:text-5xl font-bold text-prem-brown mb-4">ที่ตั้งร้านและช่องทางติดต่อ</h2>
-                <div class="w-24 h-1.5 bg-prem-orange mx-auto rounded-full"></div>
-            </div>
-
-            <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch">
-                <!-- Contact Info -->
-                <div class="lg:w-5/12 bg-white p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-center shadow-xl border border-gray-50 relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-prem-orange/5 rounded-bl-[100px] transition-transform duration-500 group-hover:scale-110"></div>
-                    
-                    <h3 class="font-heading text-3xl font-bold text-gray-800 mb-8 relative z-10">ติดต่อ ข้าวเหนียวปิ้ง</h3>
-                    
-                    <div class="space-y-8 relative z-10">
-                        <div class="flex items-start gap-5">
-                            <div class="bg-prem-orange/10 p-3.5 rounded-2xl text-prem-orange shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-lg">ที่อยู่ร้าน</h4>
-                                <p class="text-gray-600 mt-1.5 leading-relaxed">123 ถนนตัวอย่าง ตำบลในเมือง<br>อำเภอเมือง จังหวัดตัวอย่าง 12345</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-5">
-                            <div class="bg-prem-orange/10 p-3.5 rounded-2xl text-prem-orange shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-lg">เวลาทำการ</h4>
-                                <p class="text-gray-600 mt-1.5">เปิดบริการทุกวัน<br><span class="text-prem-orange font-medium">10:00 น. - 22:00 น.</span></p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-5">
-                            <div class="bg-prem-orange/10 p-3.5 rounded-2xl text-prem-orange shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-900 text-lg">เบอร์โทรศัพท์</h4>
-                                <a href="tel:0812345678" class="text-gray-600 mt-1.5 hover:text-prem-orange transition-colors inline-block text-lg font-medium">081-234-5678</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Social Media -->
-                    <div class="mt-10 pt-8 border-t border-gray-100 relative z-10">
-                        <h4 class="font-bold text-gray-900 mb-4">ติดตามเราได้ที่</h4>
-                        <div class="flex gap-4">
-                            <a href="https://web.facebook.com/premnomsod" target="_blank" rel="noopener noreferrer" class="bg-blue-600 text-white p-3.5 rounded-full hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-600/30 transition-all duration-300">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <a href="#" class="bg-[#00B900] text-white p-3.5 rounded-full hover:-translate-y-1 hover:shadow-lg hover:shadow-[#00B900]/30 transition-all duration-300">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.53 8.879 8.358 9.612.336.071.776.224.896.536.108.286.071.737.034 1.026l-.161 1.018c-.046.287-.215 1.063.931.581 1.146-.481 6.182-3.641 8.544-6.326C22.822 14.654 24 12.607 24 10.304z"/></svg>
-                            </a>
-                            <a href="#" class="bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white p-3.5 rounded-full hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-500/30 transition-all duration-300">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Google Maps -->
-                <div class="lg:w-7/12 h-[400px] lg:h-auto rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white relative group">
-                    <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 pointer-events-none"></div>
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1s0x0:0x0!2zMTM!5e0!3m2!1sth!2sth!4v1600000000000!5m2!1sth!2sth" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy"
-                        class="grayscale-[30%] hover:grayscale-0 transition-all duration-700">
-                    </iframe>
-                </div>
-            </div>
+        <div class="text-xs text-slate-500">
+          &copy; 2026 เปรม นมสด. สงวนลิขสิทธิ์ทุกประการ
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-prem-brown text-prem-cream py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <img class="h-8 w-auto brightness-0 invert opacity-80" src="logo.png" alt="โลโก้" onerror="this.style.display='none'">
-                <span class="font-heading font-semibold text-xl tracking-wide opacity-90">ข้าวเหนียวปิ้ง</span>
-            </div>
-            <p class="font-light text-sm opacity-70">&copy; 2026 ข้าวเหนียวปิ้ง. All rights reserved.</p>
-        </div>
-    </footer>
+      </div>
+    </div>
+  </footer>
 
-    <!-- JavaScript for Mobile Menu -->
-    <script>
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
+  <!-- ================= FLOATING FACEBOOK BUTTON ================= -->
+  <a href="https://www.facebook.com/search/top?q=เปรม%20นมสด" target="_blank" rel="noopener noreferrer" id="fb-floating-btn" class="facebook-page-link fixed bottom-6 left-6 z-40 px-4 py-2.5 rounded-full bg-[#1877F2] text-white font-medium text-xs sm:text-sm shadow-xl shadow-[#1877F2]/35 hover:bg-[#166fe5] hover:scale-105 transition-all flex items-center gap-2 group" title="ไปยังเพจ Facebook เปรม นมสด">
+    <i class="fa-brands fa-facebook text-lg group-hover:rotate-12 transition-transform"></i>
+    <span class="font-semibold">เพจ เปรม นมสด</span>
+  </a>
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
+  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
+    <button class="absolute top-5 right-5 text-white/70 hover:text-white text-3xl focus:outline-none" onclick="closeLightbox()" aria-label="ปิดรูปภาพ">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-4xl max-h-[80vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="ภาพขยาย" class="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl border border-white/10">
+      <p id="lightbox-caption" class="text-white/90 text-sm sm:text-base font-medium mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- ================= SCROLL TO TOP BUTTON ================= -->
+  <button id="back-to-top" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-400/30 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 z-40" aria-label="กลับสู่ด้านบน">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 0. Facebook Page Link Configuration
+    // สามารถระบุ URL ตรงของเพจ เปรม นมสด ได้ที่นี่ (จะอัปเดตทุกลิงก์ Facebook ในหน้าเว็บให้อัตโนมัติ)
+    const FB_PAGE_URL = "https://www.facebook.com/search/top?q=เปรม%20นมสด";
+
+    document.querySelectorAll('.facebook-page-link').forEach(link => {
+      link.href = FB_PAGE_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+    // 1. Live Open/Closed Status Logic
+    function updateStoreStatus() {
+      const now = new Date();
+      const currentHour = now.getHours();
+      const currentMinute = now.getMinutes();
+      const pill = document.getElementById('status-pill');
+      const text = document.getElementById('status-text');
+
+      // Operating hours: 17:00 to 22:00
+      const isOpen = currentHour >= 17 && currentHour < 22;
+
+      if (isOpen) {
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block"></span> <span>🟢 ตอนนี้ร้านเปิดอยู่ (ปิด 22:00 น.)</span>`;
+      } else {
+        pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30";
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span> <span>🔴 ขณะนี้ร้านปิดแล้ว (เปิด 17:00 - 22:00 น.)</span>`;
+      }
+    }
+    updateStoreStatus();
+
+    // 2. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuIcon.className = 'fa-solid fa-bars text-2xl';
+      } else {
+        menuIcon.className = 'fa-solid fa-xmark text-2xl';
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.className = 'fa-solid fa-bars text-2xl';
+      });
+    });
+
+    // 3. Category Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active button styles
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
         });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-500/20');
 
-        // Close menu when clicking a link
-        const menuLinks = menu.querySelectorAll('a');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-            });
-        });
+        const category = btn.getAttribute('data-category');
 
-        // Navbar styling on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 10) {
-                nav.classList.add('shadow-md', 'bg-white/95');
-                nav.classList.remove('bg-white/90');
-            } else {
-                nav.classList.remove('shadow-md', 'bg-white/95');
-                nav.classList.add('bg-white/90');
-            }
+        menuItems.forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.classList.remove('hidden');
+            item.classList.add('flex');
+          } else {
+            item.classList.add('hidden');
+            item.classList.remove('flex');
+          }
         });
-    </script>
+      });
+    });
+
+    // 4. Lightbox Modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = 'auto';
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('fa-xmark')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // 5. Scroll to Top Button
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 6. Interactive Contact Form Submission
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactForm.classList.add('opacity-50', 'pointer-events-none');
+      setTimeout(() => {
+        contactForm.reset();
+        contactForm.classList.remove('opacity-50', 'pointer-events-none');
+        formSuccess.classList.remove('hidden');
+        setTimeout(() => {
+          formSuccess.classList.add('hidden');
+        }, 5000);
+      }, 600);
+    });
+  </script>
 </body>
 </html>
